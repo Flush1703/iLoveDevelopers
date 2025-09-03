@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="it"
+      layout:decorate="~{layouts/base}">
+<head>
+  <title>Dashboard - Team Manager</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha512-" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+</head>
+
+<body>
+<main layout:fragment="content">
+  <div class="container py-5">
+
+    <div class="text-center mb-5">
+      <h1 class="display-5 fw-bold">Benvenuto 👋</h1>
+      <p class="lead text-secondary" th:text="'Ciao ' + ${user.name} + ' ' + ${user.surname} + ', ecco una panoramica dei tuoi team!'">Ciao!</p>
+    </div>
+
+    <!-- Lista dei team -->
+    <div th:if="${user.teams != null and !user.teams.isEmpty()}">
+      <h3 class="mb-4 text-primary fw-semibold">I tuoi team</h3>
+      <div class="row g-4">
+        <div class="col-md-4" th:each="team : ${user.teams}">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+              <h5 class="card-title fw-bold" th:text="${team.name}">Nome Team</h5>
+              <a th:href="@{'/teams/' + ${team.id}}" class="btn btn-outline-primary btn-sm mt-3">
+                <i class="fa fa-arrow-right me-1"></i> Vai al Team
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nessun team -->
+    <div th:if="${user.teams == null or user.teams.isEmpty()}" class="alert alert-info text-center mt-4">
+      Non sei ancora in nessun team. <a th:href="@{/my-teams}" class="fw-semibold">Crea o unisciti a uno</a>.
+    </div>
+
+    <!-- Azioni rapide -->
+    <div class="text-center mt-5">
+      <a href="/teams/invitations" class="btn btn-outline-primary me-2">
+        <i class="fa fa-envelope"></i> Visualizza Inviti
+      </a>
+      <a href="/my-teams" class="btn btn-outline-secondary me-2">
+        <i class="fa fa-users-cog"></i> Gestisci Team
+      </a>
+      <a href="/my-projects" class="btn btn-outline-success">
+        <i class="fa fa-folder-open"></i> I miei Progetti
+      </a>
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

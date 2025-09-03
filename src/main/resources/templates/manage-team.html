@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestisci Team</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/home">Team Manager</a>
+        <div class="d-flex align-items-center text-white">
+            <span th:if="${user != null}" th:text="${user.name + ' ' + user.surname}"></span>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-light btn-sm" type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Gestione del team</h2>
+
+    <h4 th:text="${team.name}">Nome Team</h4>
+    <table class="table table-bordered table-hover">
+        <thead class="table-secondary">
+        <tr>
+            <th>Nome</th>
+            <th>Cognome</th>
+            <th>Username</th>
+            <th>Azioni</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="member : ${team.members}" th:if="${member.id != user.id}">
+            <td th:text="${member.name}">Nome</td>
+            <td th:text="${member.surname}">Cognome</td>
+            <td th:text="${member.username}">Username</td>
+            <td>
+                <form th:action="@{/my-teams/{teamId}/remove/{userId}(teamId=${team.id}, userId=${member.id})}" method="post" style="display:inline;">
+                    <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('Sei sicuro di voler rimuovere questo membro?')">Rimuovi</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${team.members.size() == 1}">
+            <td colspan="4" class="text-muted text-center">Sei l'unico membro del team.</td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <div th:if="${ownedTeams == null or ownedTeams.isEmpty()}" class="alert alert-info">
+        Non sei proprietario di alcun team.
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

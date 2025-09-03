@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Modifica Progetto</title>
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+  <h2>Modifica Progetto</h2>
+  <form th:action="@{/projects/edit/{id}(id=${project.id})}" th:object="${project}" method="post">
+    <div class="mb-3">
+      <label for="name" class="form-label">Nome</label>
+      <input type="text" class="form-control" id="name" name="name" th:field="*{name}" required>
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Descrizione</label>
+      <textarea class="form-control" id="description" name="description" th:field="*{description}" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Salva modifiche</button>
+    <a th:href="@{/projects}" class="btn btn-secondary ms-2">Annulla</a>
+  </form>
+</div>
+<script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>I Miei Progetti</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">Team Manager</a>
+    <div class="d-flex align-items-center">
+      <th:block th:if="${user != null}">
+        <span class="text-white me-3" th:text="${(user.name ?: '') + ' ' + (user.surname ?: '')}">Nome Cognome</span>
+      </th:block>
+      <form th:action="@{/logout}" method="post">
+        <button class="btn btn-light btn-sm" type="submit">Logout</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="text-center mb-4">
+    <h1>I Miei Progetti</h1>
+    <th:block th:if="${user != null}">
+      <p class="lead" th:text="'Ciao ' + (${user.name} ?: '') + ' ' + (${user.surname} ?: '') + ', ecco i tuoi progetti!'">Ciao!</p>
+    </th:block>
+    <th:block th:unless="${user != null}">
+      <p class="lead">Ecco i tuoi progetti!</p>
+    </th:block>
+  </div>
+
+  <div th:if="${projects != null and !projects.isEmpty()}">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col" th:each="project : ${projects}">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title" th:text="${project.name}">Nome progetto</h5>
+            <p class="card-text" th:text="${project.description}">Descrizione progetto</p>
+          </div>
+          <div class="card-footer d-flex justify-content-between">
+            <a class="btn btn-sm btn-outline-primary" th:href="@{/projects/{id}(id=${project.id})}">Dettagli</a>
+            <a class="btn btn-sm btn-outline-secondary" th:href="@{/projects/edit/{id}(id=${project.id})}">Modifica</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:if="${projects == null or projects.isEmpty()}" class="alert alert-info text-center">
+    Nessun progetto trovato. <a class="alert-link" th:href="@{/projects/new}">Crea il tuo primo progetto</a>.
+  </div>
+
+  <div class="text-center mt-4">
+    <a class="btn btn-success" th:href="@{/projects/new}">+ Nuovo Progetto</a>
+    <a class="btn btn-secondary ms-2" th:href="@{/home}">Torna alla Home</a>
+  </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
